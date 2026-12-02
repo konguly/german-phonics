@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>字母表 · 德語拼讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 3 3%22%3E%3Crect width=%223%22 height=%221%22/%3E%3Crect y=%221%22 width=%223%22 height=%221%22 fill=%22%23d00%22/%3E%3Crect y=%222%22 width=%223%22 height=%221%22 fill=%22%23fc0%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>德語拼讀查詢 <span>Deutsch lesen</span></h1>
+  <nav><a href="index.html">查單字</a><a href="sounds.html">發音表</a><a href="alphabet.html" class="on">字母表</a></nav>
+</header>
+<main>
+  <p class="intro">德文用 26 個拉丁字母，再加上 ä、ö、ü 三個變母音和 ß，共 30 個。點字母聽它的名稱（拼字、唸縮寫時用），下面是它在單字裡通常的音。</p>
+  <div class="toolbar">
+    <button id="all" class="play">▶ 依序唸全部字母</button>
+    <label>德語語音 <select id="voice"></select></label>
+  </div>
+  <p id="voiceNote" class="small"></p>
+  <div id="abc" class="abc"></div>
+  <p class="small">注意：字母的「名稱」和它在單字裡的「音」不一樣。例如 W 叫 /veː/，在單字裡讀 /v/；V 叫 /faʊ/，在單字裡通常讀 /f/。</p>
+</main>
+<footer>標準德語（德國）發音。中文只是近似音。</footer>
+<script type="module" src="js/alphabet.js?v=1"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>

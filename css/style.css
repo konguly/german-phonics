@@ -1,0 +1,111 @@
+:root {
+  --ink: #1f2a37; --muted: #6b7280; --line: #2f3b4c;
+  --glow: #ffcf1a; --glow-soft: #fff4b8;
+  --bg: #f7f6f2; --card: #fff; --accent: #b3261e; --accent2: #1d4e89;
+  --s1: #6d5bd0; --s2: #1f8a5b; --s3: #1d6fb8; --s4: #c2410c; --s5: #a16207;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; line-height: 1.6; }
+header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 18px 24px; max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 1.35rem; margin: 0; }
+h1::before { content: ""; display: inline-block; width: 18px; height: 14px; margin-right: 8px; vertical-align: -1px; border-radius: 2px;
+  background: linear-gradient(#111 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%); }
+h1 span { font-family: "Andika", sans-serif; font-weight: 400; color: var(--muted); font-size: .95rem; margin-left: 6px; }
+nav a { color: var(--ink); text-decoration: none; padding: 6px 12px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+nav a.on { background: var(--ink); color: #fff; }
+main { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; }
+h2 { font-size: 1.1rem; margin: 28px 0 10px; }
+.small { font-size: .85rem; color: var(--muted); }
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 20px; }
+button { font: inherit; }
+
+/* search */
+#search { display: flex; gap: 10px; margin: 8px 0 8px; }
+#q { flex: 1; font: 400 1.6rem "Andika", sans-serif; padding: 12px 18px; border: 2px solid #d9d4c7; border-radius: 14px; background: #fff; min-width: 0; }
+#q:focus { outline: none; border-color: var(--accent2); }
+#search button { font-weight: 700; padding: 0 22px; border: 0; border-radius: 14px; background: var(--accent2); color: #fff; cursor: pointer; }
+.keys { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 0 0 18px; }
+.keys button { font: 400 1.25rem "Andika", sans-serif; width: 44px; height: 40px; border: 1px solid #d9d4c7; border-radius: 10px; background: #fff; cursor: pointer; }
+.keys button:active { background: var(--glow-soft); }
+
+/* word card */
+#card { background: var(--card); border-radius: 22px; box-shadow: 0 6px 30px rgba(0,0,0,.06); padding: 22px 20px; }
+#stage { overflow-x: auto; padding: 4px 0 6px; }
+.word { display: inline-flex; align-items: flex-start; font-family: "Andika", sans-serif; font-size: clamp(2.6rem, 11vw, 6.2rem); line-height: 1; padding-top: .35em; white-space: nowrap; font-variant-ligatures: none; }
+.chunk { position: relative; display: inline-flex; flex-direction: column; align-items: center; margin: 0 .06em; cursor: pointer; border-radius: .12em; transition: background .12s; outline: none; }
+.chunk .letters { padding: 0 .04em .18em; }
+.chunk .bar { display: block; height: .07em; min-height: 4px; width: 100%; background: var(--line); border-radius: 99px; }
+.chunk.silent .bar { background: repeating-linear-gradient(90deg, #b8b2a3 0 6px, transparent 6px 11px); }
+.chunk.silent .letters { color: #9a9486; }
+.chunk .lab { font: 400 .2em "Andika", "Segoe UI", "Lucida Grande", "Noto Sans", "Doulos SIL", "Charis SIL", sans-serif; color: var(--muted); margin-top: .35em; white-space: nowrap; }
+.chunk .dot { font-size: .14em; color: transparent; height: 1em; line-height: 1; margin-top: -.9em; margin-bottom: .2em; }
+.chunk.stress .dot { color: var(--accent); }
+.chunk.lit { background: var(--glow-soft); }
+.chunk.lit .letters { color: #000; text-shadow: 0 0 .25em var(--glow); }
+.chunk.lit .bar { background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+.chunk.lit .lab { color: var(--ink); font-weight: 700; }
+.chunk:focus-visible { box-shadow: 0 0 0 3px #9cc3ff; }
+.syl, .sylmid { color: #c9c3b4; font-size: .45em; align-self: center; margin: 0 .05em; transform: translateY(-.35em); }
+.sylmid { font-size: .5em; }
+.ipa { font: 400 1.25rem "Andika", "Segoe UI", "Lucida Grande", "Noto Sans", "Doulos SIL", sans-serif; color: var(--accent2); margin: 6px 2px 4px; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0 4px; }
+.play { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 10px 22px; background: var(--accent); color: #fff; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.play svg { width: 24px; height: 24px; fill: currentColor; }
+.ghost { border: 1px solid #d9d4c7; background: #fff; border-radius: 999px; padding: 9px 16px; cursor: pointer; color: var(--ink); text-decoration: none; font-size: .95rem; }
+.note { color: #92400e; font-size: .9rem; min-height: 1.2em; }
+.info { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: #f3f1ea; }
+.ihead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.ig { font: 700 2rem "Andika", sans-serif; }
+.ip { font: 400 1.4rem "Andika", "Segoe UI", "Lucida Grande", "Noto Sans", "Doulos SIL", sans-serif; color: var(--accent2); }
+.iname { color: var(--muted); }
+.iwhy { font-weight: 600; margin: 6px 0 2px; }
+.ihint { margin: 2px 0; color: #374151; }
+.ex { border: 0; background: var(--accent2); color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.info a { color: var(--accent2); margin-left: 8px; font-size: .9rem; }
+.opts { margin-top: 14px; color: #374151; }
+.opts summary { cursor: pointer; color: var(--muted); }
+.opts label { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+.opts select { max-width: 100%; font: inherit; padding: 4px; }
+.status { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 400 1.15rem "Andika", sans-serif; border: 1px solid #d9d4c7; background: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.chip:hover { border-color: var(--accent2); }
+.help ol { padding-left: 1.3em; }
+
+/* sounds page */
+.intro { color: #374151; max-width: 760px; }
+.stage { margin-top: 26px; }
+.stage h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 3px solid var(--c); padding-bottom: 4px; }
+.stage h2 .tag { background: var(--c); color: #fff; border-radius: 8px; padding: 1px 10px; font-size: .95rem; }
+.stage h2 .sub { font-weight: 400; color: var(--muted); font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+.scard { background: #fff; border-radius: 16px; padding: 14px 16px; border-top: 5px solid var(--c); box-shadow: 0 2px 12px rgba(0,0,0,.04); }
+.scard .top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.scard .gr { font: 700 2rem "Andika", sans-serif; line-height: 1.1; }
+.scard .ph { font: 400 1.15rem "Andika", "Segoe UI", "Lucida Grande", "Noto Sans", "Doulos SIL", sans-serif; color: var(--accent2); }
+.scard .ti { font-weight: 700; margin-top: 2px; }
+.scard .ex2 { color: #4b5563; font-size: .9rem; margin: 2px 0 8px; }
+.words { display: flex; flex-wrap: wrap; gap: 6px; }
+.wbtn { display: inline-flex; align-items: baseline; gap: 6px; border: 1px solid #e2ddd0; background: #faf9f5; border-radius: 10px; padding: 4px 10px; cursor: pointer; }
+.wbtn b { font: 700 1.1rem "Andika", sans-serif; }
+.wbtn small { color: var(--muted); }
+.wbtn:active, .wbtn.on { background: var(--glow-soft); border-color: var(--glow); }
+.wgrp { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.wl { font-size: .8rem; color: var(--accent2); text-decoration: none; align-self: center; }
+
+/* alphabet */
+.abc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+.letter { background: #fff; border-radius: 16px; padding: 12px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.04); cursor: pointer; border: 2px solid transparent; }
+.letter.on { border-color: var(--glow); background: var(--glow-soft); }
+.letter .big { font: 700 2.6rem "Andika", sans-serif; line-height: 1.1; }
+.letter .nm { font: 400 1.1rem "Andika", sans-serif; color: var(--accent2); }
+.letter .zh { font-size: .85rem; color: var(--muted); }
+.letter .snd { font: 400 .95rem "Andika", "Segoe UI", "Lucida Grande", "Noto Sans", "Doulos SIL", sans-serif; margin-top: 4px; }
+.letter .wbtn { margin-top: 6px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.toolbar select { font: inherit; padding: 4px; max-width: 100%; }
+@media (max-width: 560px) {
+  header { padding: 14px 14px; } main { padding: 0 12px 30px; }
+  #card { padding: 18px 12px; }
+  nav a { padding: 5px 9px; margin-left: 0; }
+}

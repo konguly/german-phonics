@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>德語拼讀查詢 · Deutsch lesen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 3 3%22%3E%3Crect width=%223%22 height=%221%22/%3E%3Crect y=%221%22 width=%223%22 height=%221%22 fill=%22%23d00%22/%3E%3Crect y=%222%22 width=%223%22 height=%221%22 fill=%22%23fc0%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>德語拼讀查詢 <span>Deutsch lesen</span></h1>
+  <nav><a href="index.html" class="on">查單字</a><a href="sounds.html">發音表</a><a href="alphabet.html">字母表</a></nav>
+</header>
+
+<main>
+  <form id="search" autocomplete="off">
+    <input id="q" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="輸入德文單字，例如 Schule" aria-label="德文單字">
+    <button type="submit">查詢</button>
+  </form>
+  <div class="keys" aria-label="特殊字母">
+    <button type="button" data-k="ä">ä</button><button type="button" data-k="ö">ö</button><button type="button" data-k="ü">ü</button><button type="button" data-k="ß">ß</button>
+    <span class="small">沒有德文鍵盤也可以打 ae、oe、ue、ss</span>
+  </div>
+
+  <section id="card" hidden>
+    <div id="stage"><div id="word" class="word" aria-live="polite"></div></div>
+    <div id="ipa" class="ipa"></div>
+    <div class="controls">
+      <button id="play" class="play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>拼讀</span>
+      </button>
+      <button id="playWord" class="ghost">唸整字</button>
+      <button id="playSlow" class="ghost">慢速</button>
+      <a id="meaning" class="ghost link" target="_blank" rel="noopener">查中文意思 ↗</a>
+    </div>
+    <div id="note" class="note"></div>
+    <div id="info" class="info" hidden></div>
+    <details class="opts">
+      <summary>設定</summary>
+      <label>逐音間隔 <input id="gap" type="range" min="300" max="1500" step="50" value="650"> <output id="gapv">0.65 秒</output></label>
+      <label>德語語音 <select id="voice"></select></label>
+      <p id="voiceNote" class="small"></p>
+      <label><input id="showSyl" type="checkbox" checked> 顯示音節分界（如 Schu · le）</label>
+      <label><input id="showLabels" type="checkbox" checked> 顯示音標（如 /ʃ/）</label>
+    </details>
+  </section>
+
+  <p id="status" class="status"></p>
+
+  <section class="starters">
+    <h2>試試這些字</h2>
+    <div id="starters" class="chips"></div>
+  </section>
+
+  <section class="help">
+    <h2>怎麼用</h2>
+    <ol>
+      <li>輸入德文單字按「查詢」。單字會拆成一組一組的字母（例如 <b>sch · u · l · e</b>），每組下面畫底線，再標出它的音。</li>
+      <li>按「拼讀」：每組字母依序發亮，最後整個字發亮並唸出來。</li>
+      <li>點任何一組字母，下方會說明為什麼這樣唸（例如「ch 在 a、o、u 後面讀 /x/」），還可以聽例字。</li>
+      <li>上方小圓點 ● 是重音所在，中間的 · 是音節分界。</li>
+      <li>第一次學德文，建議先看「字母表」，再照「發音表」的 Stage 1 → 5 學。</li>
+    </ol>
+    <p class="small">約 147,000 個字的發音來自 espeak-ng 德語發音規則，再依德語拼讀規則把字母和音對齊。字典裡沒有的字會先試著拆成複合字，再不行就依拼字規則推算（會註明）。整字聲音用裝置內建的德語語音。中文提示只是近似音，請以實際聲音為準。</p>
+  </section>
+</main>
+
+<footer>標準德語（德國）發音。本工具為個人教學用途。</footer>
+<script type="module" src="js/app.js?v=1"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>

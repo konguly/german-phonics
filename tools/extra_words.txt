@@ -1,0 +1,9 @@
+# words wordfreq lacks (it writes ß as ss) and every example word used on the pages
+Straße Straßen groß große großer großes großen größer größte Größe Fuß Füße Füßen Fußball Fußgänger Fußboden heißen heißt heiß heiße weiß weiße weißt Gruß Grüße grüßen süß süße außer außen draußen bloß Maß Spaß Soße Strauß schließen schließlich gießen fließen Kloß stoßen Fleiß fleißig beißen reißen Großvater Großmutter Großeltern Großstadt äußern Maßnahme mäßig regelmäßig ließ hieß stieß aß saß vergaß genießen Weißwurst Schweiß dreißig Grießbrei
+Mann Hand Ball Name Vater Hase Bett Ende Geld Esel lesen Weg bitte Hose Kind Tisch mit Igel Tiger mir Sonne Post kommen Oma Rose Brot Hund Mutter und Uhr gut Blume Maus Mama Nase nein Löwe Lampe Fisch Papa Katze Dach Gabel Haus Bus rot
+Wasser Wolke wir Vogel viel Vase Klavier Zebra Zahn Zug ja Jacke Junge Typ Pyramide Computer Clown Café Taxi Hexe Qualle Quark bequem
+Äpfel Hände Käse Mädchen können Löffel Öl schön Glück Müll Tür grün müde Ei Eis mein Mai Biene Liebe vier Euro heute neu Häuser Bäume Auto
+Schule Schuh ich Milch Buch Bach acht auch sechs Fuchs wachsen spielen Sport sprechen Stern Stuhl singen lang Ring danke Bank trinken Apfel Kopf Pferd Platz jetzt Zucker Rock Alphabet Physik Theater Mathe Deutsch tschüss Quatsch Stadt
+fahren Sohn Zahl Haar Tee Boot gelb Tag König wichtig zwanzig hier der Lehrer gehen Restaurant Chef Orange Garage Familie Idee
+Hallo Danke Guten Morgen Tschüss Entschuldigung Freund Freundin Kühlschrank Handschuh Erdbeere Schmetterling Frühstück Geburtstag Brötchen Wurst Bier Kaffee Zeit Jahr Wetter Regen Schnee Sommer Winter Frühling Herbst Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag eins zwei drei fünf sieben neun zehn elf zwölf hundert tausend
+Kartoffel Gemüse Obst Hähnchen Schwein Kuh Pferd Bär Eichhörnchen Wald Berg Meer Fluss Brücke Kirche Bahnhof Flughafen Krankenhaus Apotheke Arzt Polizei
