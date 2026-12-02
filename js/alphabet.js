@@ -6,7 +6,6 @@ abc.innerHTML = ALPHABET.map(([L, name, say, zh, snd, w, wzh], i) => `
   <div class="letter" data-i="${i}" role="button" tabindex="0">
     <div class="big">${L}${L === 'ß' ? '' : ' ' + L.toLowerCase()}</div>
     <div class="nm">${esc(name)}</div>
-    <div class="zh">${esc(zh)}</div>
     <div class="snd">音：${esc(snd)}</div>
     <button class="wbtn" data-w="${esc(w)}"><b>${esc(w)}</b><small>${esc(wzh)}</small></button>
   </div>`).join('');
